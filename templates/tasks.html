@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+Task Assignment
+</h2>
+
+<div class="card p-4 mb-4">
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<label>Employee</label>
+
+<select
+name="employee_id"
+class="form-control">
+
+{% for employee in employees %}
+
+<option value="{{ employee.id }}">
+{{ employee.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Client</label>
+
+<select
+name="client_id"
+class="form-control">
+
+{% for client in clients %}
+
+<option value="{{ client.id }}">
+{{ client.client_name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Workflow</label>
+
+<select
+name="workflow_id"
+class="form-control">
+
+{% for workflow in workflows %}
+
+<option value="{{ workflow.id }}">
+{{ workflow.workflow_name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+</div>
+
+<button class="btn btn-success mt-3">
+
+Assign Task
+
+</button>
+
+</form>
+
+</div>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Employee</th>
+<th>Client</th>
+<th>Workflow</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>{{ task.id }}</td>
+
+<td>{{ task.employee.name }}</td>
+
+<td>{{ task.client.client_name }}</td>
+
+<td>{{ task.workflow.workflow_name }}</td>
+
+<td>{{ task.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

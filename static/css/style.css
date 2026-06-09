@@ -1,0 +1,111 @@
+body{
+    margin:0;
+    padding:0;
+    background:#f5f7fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.wrapper{
+    display:flex;
+}
+
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    background:#111827;
+    position:fixed;
+    left:0;
+    top:0;
+}
+
+.logo{
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-weight:700;
+    border-bottom:1px solid #1f2937;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:15px;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+}
+
+.sidebar ul li a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    padding:12px 15px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#2563eb;
+    color:white;
+}
+
+.content{
+    margin-left:260px;
+    width:100%;
+    padding:30px;
+}
+
+.topbar{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+    margin-bottom:25px;
+}
+
+.stat-card{
+    border:none;
+    border-radius:16px;
+    background:white;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card .card-body{
+    padding:25px;
+}
+
+.stat-card h2{
+    font-weight:700;
+    color:#2563eb;
+}
+
+.table{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.card{
+    border:none;
+    border-radius:16px;
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+}
+
+.btn-primary{
+    border:none;
+    background:#2563eb;
+}
+
+.btn-success{
+    border:none;
+}
+
+.badge{
+    padding:8px 12px;
+    font-size:13px;
+}

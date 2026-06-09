@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Clients</h2>
+
+<div class="card p-4 mb-4">
+
+<form method="POST">
+
+<div class="row g-3">
+
+<div class="col-md-3">
+<input
+type="text"
+name="client_name"
+placeholder="Client Name"
+class="form-control"
+required>
+</div>
+
+<div class="col-md-3">
+<input
+type="text"
+name="company_name"
+placeholder="Company Name"
+class="form-control">
+</div>
+
+<div class="col-md-2">
+<input
+type="text"
+name="phone"
+placeholder="Phone"
+class="form-control">
+</div>
+
+<div class="col-md-4">
+<input
+type="email"
+name="email"
+placeholder="Email"
+class="form-control">
+</div>
+
+</div>
+
+<button class="btn btn-success mt-3">
+Add Client
+</button>
+
+</form>
+
+</div>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Client</th>
+<th>Company</th>
+<th>Phone</th>
+<th>Email</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for client in clients %}
+
+<tr>
+
+<td>{{ client.id }}</td>
+<td>{{ client.client_name }}</td>
+<td>{{ client.company_name }}</td>
+<td>{{ client.phone }}</td>
+<td>{{ client.email }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

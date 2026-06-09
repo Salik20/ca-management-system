@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+Documents
+</h2>
+
+<div class="card p-4 mb-4">
+
+<form
+method="POST"
+enctype="multipart/form-data">
+
+<div class="mb-3">
+
+<label>
+Client
+</label>
+
+<select
+name="client_id"
+class="form-control">
+
+{% for client in clients %}
+
+<option value="{{ client.id }}">
+{{ client.client_name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<input
+type="file"
+name="file"
+class="form-control"
+required>
+
+</div>
+
+<button
+class="btn btn-primary">
+
+Upload Document
+
+</button>
+
+</form>
+
+</div>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Client</th>
+<th>Document</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for doc in docs %}
+
+<tr>
+
+<td>{{ doc.id }}</td>
+
+<td>{{ doc.client.client_name }}</td>
+
+<td>
+
+<a href="/{{ doc.file_path }}"
+target="_blank">
+
+{{ doc.file_name }}
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

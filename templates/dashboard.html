@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Dashboard
+</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card stat-card">
+
+            <div class="card-body">
+
+                <h6>Total Employees</h6>
+
+                <h2>
+                    {{ employees }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card stat-card">
+
+            <div class="card-body">
+
+                <h6>Total Clients</h6>
+
+                <h2>
+                    {{ clients }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card stat-card">
+
+            <div class="card-body">
+
+                <h6>Total Tasks</h6>
+
+                <h2>
+                    {{ tasks }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card stat-card">
+
+            <div class="card-body">
+
+                <h6>Pending Tasks</h6>
+
+                <h2>
+                    {{ pending }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<h4>
+    Recent Activity
+</h4>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>Task</th>
+            <th>Employee</th>
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for task in recent_tasks %}
+
+        <tr>
+
+            <td>{{ task.title }}</td>
+
+            <td>{{ task.employee_id }}</td>
+
+
+            <td>{% if task.status == "Pending" %}
+                    <span class="badge bg-warning">
+                    Pending
+                    </span>
+                    {% endif %}
+                    
+                    {% if task.status == "In Progress" %}
+                    <span class="badge bg-primary">
+                    In Progress
+                    </span>
+                    {% endif %}
+                    
+                    {% if task.status == "Completed" %}
+                    <span class="badge bg-success">
+                    Completed
+                    </span>
+                {% endif %}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

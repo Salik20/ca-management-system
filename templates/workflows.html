@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    WorkMaster
+</h2>
+
+<div class="card p-4 mb-4">
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>
+Workflow Name
+</label>
+
+<input
+type="text"
+name="workflow_name"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>
+Workflow Description
+</label>
+
+<textarea
+name="description"
+rows="4"
+class="form-control"
+required>
+</textarea>
+
+</div>
+
+<button class="btn btn-primary">
+
+Create Workflow
+
+</button>
+
+</form>
+
+</div>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Workflow</th>
+<th>Description</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for workflow in workflows %}
+
+<tr>
+
+<td>{{ workflow.id }}</td>
+
+<td>{{ workflow.workflow_name }}</td>
+
+<td>{{ workflow.description }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
